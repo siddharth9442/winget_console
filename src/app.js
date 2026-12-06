@@ -1,5 +1,6 @@
-const express = require("express");
-const cors = require("cors");
+import express from "express";
+import cors from "cors";
+import wingetRoutes from "./routes/winget.js";
 
 const app = express();
 
@@ -13,4 +14,6 @@ app.get("/health", (req, res) => {
   });
 });
 
-module.exports = app;
+app.use("/winget", wingetRoutes);
+
+export { app };
